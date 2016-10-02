@@ -34,10 +34,52 @@ Vueture has a basic setup for your styles, the entrypoint is `src/app/assets/sas
   font-size: 1.2rem;
 }
 ```
-
 ``` html
 <!-- Set 2 classes on your component -->
 <my-button-component class="button my-button-component">Button component!</my-button-component>
+```
+
+## Styling pages and components
+Vueture uses [vue-loader](http://vue-loader.vuejs.org/en/index.html) to load components. Styling these is a little bit different. This can either be done in 1 file:
+``` vue
+<style lang="scss">
+.my-component {
+  width: 200px;
+  height: 200px;
+}
+</style>
+<template>
+  <div class="my-component">My component!</div>
+</template>
+<script>
+export default {
+}
+</script>
+```
+
+or in seperate files:
+``` vue
+<style src="./my-component.scss"></style>
+<template src="./my-component.html"></template>
+<script src="./my-component.js"></script>
+```
+
+Since these files are handled by vue-loader and therefore not included in `app.scss` these files don't know about the app's variables and mixins. If you want to use these in your components and pages just import them in your component:
+
+``` scss
+// Import variables
+@import '../../../assets/sass/variables.scss';
+
+// Import Sass utils from NPM
+@import '~vueture-blocklevel-sass-utils';
+
+.my-component {
+  background: $colorBlack;
+
+  @include respond-to('x-small') {
+    background: none;
+  }
+}
 ```
 
 # Utils #
